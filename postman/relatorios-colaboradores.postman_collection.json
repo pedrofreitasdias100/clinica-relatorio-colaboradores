@@ -68,7 +68,7 @@
         "url": "{{baseUrl}}/api/colaboradores",
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"nome\": \"Médico demonstração\",\n  \"cargo\": \"MEDICO\",\n  \"especialidade\": \"Clínica geral\"\n}"
+          "raw": "{\n  \"nome\": \"Médico demonstração\",\n  \"cargo\": \"MEDICO\",\n  \"especialidade\": \"Clínica geral\",\n  \"cpf\": \"{{cpfColaborador}}\",\n  \"email\": \"medico-{{$timestamp}}@teste.local\",\n  \"telefone\": \"71900000000\",\n  \"horarioTrabalho\": \"08:00 as 17:00\",\n  \"cargaHorariaSemanal\": 40\n}"
         },
         "auth": {
           "type": "bearer",
@@ -89,6 +89,15 @@
             "exec": [
               "pm.test(\"Status de sucesso\", () => pm.expect(pm.response.code).to.be.within(200, 299));",
               "pm.collectionVariables.set(\"colaboradorId\",pm.response.json().id);"
+            ]
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.collectionVariables.set('cpfColaborador', Date.now().toString().slice(-11));"
             ]
           }
         }
