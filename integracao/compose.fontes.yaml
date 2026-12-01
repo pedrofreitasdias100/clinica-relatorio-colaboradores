@@ -1,0 +1,7 @@
+services:
+  relatorio:
+    build:
+      context: ../clinica-relatorio-colaboradores/clinica-relatorio-service
+  colaboradores:
+    build:
+      context: ../clinica-relatorio-colaboradores/clinica-colaboradores-service
