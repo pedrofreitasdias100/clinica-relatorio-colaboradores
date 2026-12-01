@@ -3,7 +3,7 @@ WORKDIR /workspace
 COPY gradlew settings.gradle build.gradle ./
 COPY gradle ./gradle
 COPY src ./src
-RUN sed -i 's/\r$//' gradlew && chmod +x gradlew && ./gradlew test bootJar --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx512m
+RUN --mount=type=cache,id=clinica-gradle,target=/root/.gradle,sharing=locked sed -i 's/\r$//' gradlew && chmod +x gradlew && ./gradlew test bootJar --no-daemon --max-workers=2 -Dorg.gradle.jvmargs=-Xmx512m
 
 FROM eclipse-temurin:21-jre
 RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/* \
