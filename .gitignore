@@ -1,0 +1,13 @@
+.env
+**/.gradle/
+**/build/
+**/target/
+**/data/
+**/bin/
+logs/
+*.log
+.idea/
+.vscode/
+
+__pycache__/
+*.py[cod]
