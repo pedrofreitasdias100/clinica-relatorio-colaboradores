@@ -9,6 +9,7 @@ import java.util.List;
 public class ColaboradorController {
  private final ColaboradorService service;
  public ColaboradorController(ColaboradorService service){this.service=service;}
+ @GetMapping("/catalogos") public java.util.Map<String,Object> catalogos(){return service.catalogos();}
  @GetMapping public List<ColaboradorDTO> listar(@RequestParam(defaultValue="") String nome,@RequestParam(defaultValue="") String cargo){return service.listar(nome,cargo);}
  @GetMapping("/{id}") public ColaboradorDTO buscar(@PathVariable Long id){return service.buscar(id);}
  @PostMapping @ResponseStatus(HttpStatus.CREATED) public ColaboradorDTO cadastrar(@Valid @RequestBody ColaboradorRequest r){return service.cadastrar(r);}
