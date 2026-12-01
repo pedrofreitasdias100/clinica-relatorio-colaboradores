@@ -7,7 +7,7 @@ Microsserviços de relatórios e cadastro profissional do sistema Clin+.
 | clinica-relatorio-service | 8086 | relatorio-service | `/api/relatorios/**` |
 | clinica-colaboradores-service | 8087 | colaboradores-service | `/api/colaboradores/**` |
 
-Java 21, Spring Boot 3.3.4, Spring Cloud 2023.0.3, Gradle 8.14.2 e H2. Cada módulo possui Dockerfile e banco próprio. A autenticação utiliza JWT HS256 emitido pelo serviço de usuários.
+Java 21, Spring Boot 3.3.4, Spring Cloud 2023.0.3, Gradle 8.14.2 e PostgreSQL 16. Os módulos possuem Dockerfile próprio e compartilham o banco `clinica_db` com os demais serviços. A autenticação utiliza JWT HS256 emitido pelo serviço de usuários.
 
 ## Build
 
@@ -50,11 +50,13 @@ O arquivo complementar substitui apenas os contextos de build dos dois serviços
 - `JWT_SECRET`: mesma chave UTF-8 utilizada pelo serviço de usuários.
 - `EUREKA_URI`: endereço do Eureka; no Compose, `http://eureka:8761/eureka/`.
 - `EUREKA_INSTANCE_HOSTNAME`: nome do serviço na rede Docker.
-- `SPRING_DATASOURCE_URL`: conexão H2 própria de cada serviço.
+- `SPRING_DATASOURCE_URL`: `jdbc:postgresql://db:5432/clinica_db`, igual nos sete serviços.
+- `SPRING_DATASOURCE_USERNAME` e `SPRING_DATASOURCE_PASSWORD`: credenciais do PostgreSQL compartilhado.
+- O esquema é inicializado pelo diretório `bd/sql` do repositório principal; o Hibernate utiliza `ddl-auto=validate`.
 
 ## Colaboradores
 
-Cadastro de nome, cargo, especialidade, status e vínculo opcional com usuário. O vínculo é único; a existência do usuário não é validada remotamente. Consultas são permitidas aos perfis ADMINISTRADOR, USUARIO e COLABORADOR. Alterações são restritas ao administrador.
+Cadastro de nome, cargo, especialidade, status e vínculo opcional com usuário. O vínculo é único e validado no banco. O cadastro exige CPF, email, telefone, horário e carga horária. Clínicas, setores, funções e especialidades são consultados em `GET /api/colaboradores/catalogos`. Consultas são permitidas aos perfis ADMINISTRADOR, USUARIO e COLABORADOR. Alterações são restritas ao administrador.
 
 ## Relatórios
 
@@ -63,3 +65,7 @@ Tipos: pacientes, atendimentos, medicamentos e colaboradores. O serviço consult
 ## Postman
 
 Coleção: `postman/relatorios-colaboradores.postman_collection.json`. Configurar `adminEmail` e `adminPassword` com as credenciais do ambiente principal e executar o login para armazenar o token.
+
+## Disponibilidade
+
+Os processos dos serviços são independentes. O banco PostgreSQL é uma dependência comum: sua indisponibilidade afeta o acesso aos dados de todos os serviços. O volume e a inicialização do banco são definidos no Compose principal.
