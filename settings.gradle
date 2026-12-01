@@ -1,2 +1,3 @@
 rootProject.name = 'clinica-relatorio-colaboradores'
 include 'clinica-colaboradores-service'
+include 'clinica-relatorio-service'
